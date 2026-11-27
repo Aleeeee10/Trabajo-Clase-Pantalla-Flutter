@@ -5,40 +5,25 @@ class PantallaChicaiza extends StatefulWidget {
   const PantallaChicaiza({super.key});
 
   @override
-  State<PantallaChicaiza> createState() =>
-      _PantallaChicaizaState();
+  State<PantallaChicaiza> createState() => _PantallaChicaizaState();
 }
 
 class _PantallaChicaizaState extends State<PantallaChicaiza> {
 
-  // Variables de los contadores
   int valor1 = 0;
   int valor2 = 25;
 
-  // Calcular la diferencia entre los dos valores
   int get total => valor1 - valor2;
 
-  void incrementarValor1() {
+  void modificarValor1(int cantidad) {
     setState(() {
-      valor1++;
+      valor1 += cantidad;
     });
   }
 
-  void disminuirValor1() {
+  void modificarValor2(int cantidad) {
     setState(() {
-      valor1--;
-    });
-  }
-
-  void incrementarValor2() {
-    setState(() {
-      valor2++;
-    });
-  }
-
-  void disminuirValor2() {
-    setState(() {
-      valor2--;
+      valor2 += cantidad;
     });
   }
 
@@ -49,12 +34,31 @@ class _PantallaChicaizaState extends State<PantallaChicaiza> {
     });
   }
 
+  // Widget reutilizable para los botones
+  Widget construirBoton({
+    required IconData icono,
+    required VoidCallback accion,
+    required Color color,
+  }) {
+    return ElevatedButton(
+      onPressed: accion,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        padding: const EdgeInsets.all(15),
+      ),
+      child: Icon(icono),
+    );
+  }
+
+  // Widget reutilizable para cada contador
   Widget construirContador({
     required String titulo,
     required int valor,
+    required Color color,
     required VoidCallback incrementar,
     required VoidCallback disminuir,
-    required Color color,
   }) {
     return Column(
       children: [
@@ -82,16 +86,18 @@ class _PantallaChicaizaState extends State<PantallaChicaiza> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ElevatedButton(
-              onPressed: disminuir,
-              child: const Icon(Icons.remove),
+            construirBoton(
+              icono: Icons.remove,
+              accion: disminuir,
+              color: Colors.red,
             ),
 
             const SizedBox(width: 20),
 
-            ElevatedButton(
-              onPressed: incrementar,
-              child: const Icon(Icons.add),
+            construirBoton(
+              icono: Icons.add,
+              accion: incrementar,
+              color: Colors.green,
             ),
           ],
         ),
@@ -115,29 +121,29 @@ class _PantallaChicaizaState extends State<PantallaChicaiza> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
 
-              // CONTADOR 1
+              // Contador 1
               construirContador(
                 titulo: 'Valor 1',
                 valor: valor1,
-                incrementar: incrementarValor1,
-                disminuir: disminuirValor1,
                 color: Colors.blue,
+                incrementar: () => modificarValor1(1),
+                disminuir: () => modificarValor1(-1),
               ),
 
               const SizedBox(height: 35),
 
-              // CONTADOR 2
+              // Contador 2
               construirContador(
                 titulo: 'Valor 2',
                 valor: valor2,
-                incrementar: incrementarValor2,
-                disminuir: disminuirValor2,
                 color: Colors.green,
+                incrementar: () => modificarValor2(1),
+                disminuir: () => modificarValor2(-1),
               ),
 
               const SizedBox(height: 35),
 
-              // RESULTADO TOTAL
+              // Resultado
               const Text(
                 'Total (Valor 1 - Valor 2)',
                 style: TextStyle(
@@ -159,7 +165,7 @@ class _PantallaChicaizaState extends State<PantallaChicaiza> {
 
               const SizedBox(height: 30),
 
-              // REINICIAR
+              // Botón reiniciar
               ElevatedButton.icon(
                 onPressed: reiniciar,
                 icon: const Icon(Icons.refresh),
@@ -173,7 +179,6 @@ class _PantallaChicaizaState extends State<PantallaChicaiza> {
                   ),
                 ),
               ),
-
             ],
           ),
         ),
