@@ -12,7 +12,6 @@ class _PantallaKatherineCollaguazoState extends State<pantallaKatherineCollaguaz
   int numeroB = 25;
   int? total;
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,31 +36,15 @@ class _PantallaKatherineCollaguazoState extends State<pantallaKatherineCollaguaz
                 ),
               ),
               const SizedBox(height: 8),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 160,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black),
-                    ),
-                    child: Text(
-                      '$numeroA',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  IconButton.filled(
-                    tooltip: 'Sumar uno',
-                    icon: const Icon(Icons.add),
-                    onPressed: () {
-                      setState(() {
-                        numeroA++;
-                      });
-                    },
-                  ),
-                ],
+              botonGrupo(
+                valor: numeroA.toString(),
+                icono: Icons.add,
+                textoAyuda: 'Sumar uno',
+                onPressed: () {
+                  setState(() {
+                    numeroA++;
+                  });
+                },
               ),
               const SizedBox(height: 24),
               Container(
@@ -76,31 +59,15 @@ class _PantallaKatherineCollaguazoState extends State<pantallaKatherineCollaguaz
                 ),
               ),
               const SizedBox(height: 8),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 160,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black),
-                    ),
-                    child: Text(
-                      '$numeroB',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  IconButton.filled(
-                    tooltip: 'Restar uno',
-                    icon: const Icon(Icons.remove),
-                    onPressed: () {
-                      setState(() {
-                        numeroB--;
-                      });
-                    },
-                  ),
-                ],
+              botonGrupo(
+                valor: numeroB.toString(),
+                icono: Icons.remove,
+                textoAyuda: 'Restar uno',
+                onPressed: () {
+                  setState(() {
+                    numeroB--;
+                  });
+                },
               ),
               const SizedBox(height: 24),
               Container(
@@ -115,36 +82,61 @@ class _PantallaKatherineCollaguazoState extends State<pantallaKatherineCollaguaz
                 ),
               ),
               const SizedBox(height: 8),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 160,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black),
-                    ),
-                    child: Text(
-                      total?.toString() ?? '',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  IconButton.filled(
-                    tooltip: 'Calcular total',
-                    icon: const Icon(Icons.drag_handle),
-                    onPressed: () {
-                      setState(() {
-                        total = numeroB - numeroA;
-                      });
-                    },
-                  ),
-                ],
+              botonGrupo(
+                valor: total?.toString() ?? '',
+                icono: Icons.drag_handle,
+                textoAyuda: 'Calcular total',
+                onPressed: () {
+                  setState(() {
+                    total = numeroB - numeroA;
+                  });
+                },
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class botonGrupo extends StatelessWidget {
+  final String valor;
+  final IconData icono;
+  final String textoAyuda;
+  final VoidCallback onPressed;
+
+  const botonGrupo({
+    super.key,
+    required this.valor,
+    required this.icono,
+    required this.textoAyuda,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 160,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.black),
+          ),
+          child: Text(
+            valor,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filled(
+          tooltip: textoAyuda,
+          icon: Icon(icono),
+          onPressed: onPressed,
+        ),
+      ],
     );
   }
 }
