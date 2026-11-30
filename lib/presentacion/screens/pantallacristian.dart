@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 
 class PantallaCristian extends StatefulWidget {
   const PantallaCristian({super.key});
-
   @override
   State<PantallaCristian> createState() => _PantallaCristianState();
 }
-
 class _PantallaCristianState extends State<PantallaCristian> {
   int clicksMas = 0;
   int clicksMenos = 0;
@@ -76,16 +74,17 @@ class _PantallaCristianState extends State<PantallaCristian> {
                 const SizedBox(width: 20),
                 Column(
                   children: [
-                    ElevatedButton(
+                    BotonGenerico(
+                      etiqueta: '+',
                       onPressed: () {
                         setState(() {
                           clicksMas++;
                         });
                       },
-                      child: const Text('+'),
                     ),
                     const SizedBox(height: 50),
-                    ElevatedButton(
+                    BotonGenerico(
+                      etiqueta: '-',
                       onPressed: () {
                         setState(() {
                           if (clicksMenos == 0) {
@@ -95,16 +94,15 @@ class _PantallaCristianState extends State<PantallaCristian> {
                           }
                         });
                       },
-                      child: const Text('-'),
                     ),
                     const SizedBox(height: 50),
-                    ElevatedButton(
+                    BotonGenerico(
+                      etiqueta: '=',
                       onPressed: () {
                         setState(() {
                           total = clicksMas + clicksMenos;
                         });
                       },
-                      child: const Text('='),
                     ),
                   ],
                 ),
@@ -115,4 +113,26 @@ class _PantallaCristianState extends State<PantallaCristian> {
       ),
     );
   }
+}
+
+
+
+class BotonGenerico extends StatelessWidget {
+  const BotonGenerico({
+    required this.etiqueta,
+    required this.onPressed,
+    super.key,
+  });
+
+  final String etiqueta;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      child: Text(etiqueta),
+    );
+  }
+
 }
