@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'presentacion/screens/pantallasebastian.dart';
+import 'presentacion/screens/calculadora2Sebastian.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const PantallaSebastian(),
+      home: const Calculadora2Sebastian(),
     );
   }
 }
